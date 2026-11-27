@@ -3,208 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#f5f5f5">
 <title>404 · 页面走丢啦 · QB音乐</title>
 <meta name="description" content="页面不存在，但爱心不会缺席。本公益404页面接入腾讯宝贝回家寻人项目，每次随机展示失踪儿童照片与信息，点击即可查看详情，传递温暖，一起帮助走失的孩子早日回家，你的关注与转发都是回家的希望。每个失踪儿童的信息都经过核实发布，任何线索都可能帮助一个家庭团聚，请将此页面分享给更多人，让我们一起守护每一个孩子的回家路。">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('qb_theme');
+    if (!t) {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0c0a09' : '#f5f5f5');
+  } catch (e) {}
+})();
+</script>
 <style>
-/* ============================================================
-   QB音乐 公益404页面 — 深色音乐风
-   设计：与主页保持一致的暗色工业风 × 珊瑚橙点缀
-   功能：自定义 UI + 腾讯宝贝回家公益寻人数据（自渲染，不接管整页）
-         每次随机展示 3 位走失儿童
-   ============================================================ */
 :root{
-  --bg:#0a0a0f;
-  --bg-card:#14141e;
-  --bg-elevated:#111118;
-  --border:#1e1e2e;
-  --border-hover:#2a2a40;
-  --text:#e2e2ea;
-  --text-secondary:#8686a0;
-  --text-muted:#585870;
-  --accent:#ff6b4a;
-  --accent-glow:rgba(255,107,74,0.16);
-  --accent-light:#ff8a6f;
-  --radius:12px;
-  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --canvas:#f5f5f5;
+  --canvas-soft:#fafafa;
+  --surface:#ffffff;
+  --surface-strong:#f0efed;
+  --ink:#0c0a09;
+  --body:#4e4e4e;
+  --muted:#777169;
+  --muted-soft:#a8a29e;
+  --hairline:#e7e5e4;
+  --hairline-strong:#d6d3d1;
+  --accent:#292524;
+  --accent-ink:#fafaf9;
+  --mint:#a7e5d3;
+  --peach:#f4c5a8;
+  --lavender:#c8b8e0;
+  --font-display:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman","宋体",serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --wrap:1200px;
+}
+[data-theme="dark"]{
+  --canvas:#0c0a09;
+  --canvas-soft:#131110;
+  --surface:#1c1917;
+  --surface-strong:#26221f;
+  --ink:#fafaf9;
+  --body:#a8a29e;
+  --muted:#8c857f;
+  --muted-soft:#57534e;
+  --hairline:#26221f;
+  --hairline-strong:#3a3431;
+  --accent:#fafaf9;
+  --accent-ink:#0c0a09;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
 body{
   font-family:var(--font-sans);
-  background:var(--bg);
-  color:var(--text-secondary);
-  line-height:1.7;
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:0.01em;
+  background:var(--canvas);
+  color:var(--body);
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
   min-height:100vh;
   display:flex;
   flex-direction:column;
+  transition:background 0.3s ease,color 0.3s ease;
 }
 a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
 
-/* ===== 顶部导航 ===== */
+/* ===== 顶栏 ===== */
 .topbar{
   position:sticky;top:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
-  padding:14px 32px;
-  background:rgba(10,10,15,0.85);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
+  padding:0 32px;height:64px;
+  background:var(--canvas);
+  border-bottom:1px solid var(--hairline);
+  transition:background 0.3s ease,border-color 0.3s ease;
 }
-.topbar-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--text);}
-.topbar-logo i{
-  width:30px;height:30px;border-radius:7px;
-  background:linear-gradient(135deg,var(--accent),var(--accent-light));
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;font-style:normal;font-size:15px;
-  box-shadow:0 2px 10px rgba(0,0,0,0.3);
+.topbar-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-0.15px;
 }
+.topbar-logo img{width:24px;height:24px;border-radius:5px;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
 .topbar-home{
-  font-size:13px;font-weight:600;color:var(--text-secondary);
-  padding:8px 18px;border:1px solid var(--border);border-radius:999px;
-  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  font-size:13.5px;font-weight:500;color:var(--body);
+  height:36px;display:inline-flex;align-items:center;
+  padding:0 18px;border:1px solid var(--hairline-strong);border-radius:9999px;
+  transition:border-color 0.2s ease,color 0.2s ease;
 }
-.topbar-home:hover{color:var(--text);border-color:var(--border-hover);background:rgba(255,255,255,0.04);}
+.topbar-home:hover{border-color:var(--ink);color:var(--ink);}
 
-/* ===== 主容器 ===== */
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px;width:100%;flex:1;}
+/* ===== 容器 ===== */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px;width:100%;flex:1;}
 
-/* ===== 404 标题区 ===== */
-.hero-404{text-align:center;padding:80px 0 36px;}
-.code-404{
-  font-size:110px;font-weight:800;line-height:1;
-  background:linear-gradient(135deg,var(--text) 0%,var(--accent-light) 50%,var(--accent) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  letter-spacing:-0.03em;
-  animation:floatY 4s ease-in-out infinite;
+/* ===== 404 刊头 ===== */
+.notfound{padding:112px 0 96px;}
+.nf-kicker{
+  font-family:var(--font-mono);
+  font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted-soft);margin-bottom:28px;
 }
-@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-.hero-404 h1{font-size:28px;color:var(--text);margin:6px 0 12px;font-weight:700;}
-.hero-404 p{font-size:14.5px;color:var(--text-muted);max-width:520px;margin:0 auto 26px;}
+.nf-title{
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:104px;
+  line-height:0.92;
+  letter-spacing:-0.04em;
+  color:var(--ink);
+  margin-bottom:28px;
+}
+.nf-title small{
+  display:block;
+  font-size:34px;
+  line-height:1.25;
+  letter-spacing:-0.02em;
+  color:var(--muted);
+  margin-top:18px;
+}
+.nf-lede{
+  font-size:17px;line-height:1.75;color:var(--body);
+  max-width:52ch;margin-bottom:36px;
+}
+.nf-actions{display:flex;flex-wrap:wrap;gap:10px;}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  padding:12px 30px;border-radius:999px;font-size:15px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,var(--accent),var(--accent-light));
-  box-shadow:0 6px 24px rgba(255,107,74,0.32);
-  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  height:44px;padding:0 26px;border-radius:9999px;
+  font-size:14.5px;font-weight:500;
+  background:var(--accent);color:var(--accent-ink);
+  border:1px solid var(--accent);
+  transition:opacity 0.2s ease,transform 0.2s ease;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,74,0.45);filter:brightness(1.06);}
+.btn:hover{opacity:0.86;}
+.btn-alt{
+  background:transparent;color:var(--ink);
+  border:1px solid var(--hairline-strong);
+}
+.btn-alt:hover{border-color:var(--ink);transform:none;opacity:1;}
 
-/* ===== 公益寻人区 ===== */
-.charity{padding:16px 0 80px;}
-.charity-head{text-align:center;margin-bottom:30px;}
+/* ===== 公益寻人 ===== */
+.charity{
+  padding:56px 0 96px;
+  border-top:1px solid var(--hairline);
+}
+.charity-head{
+  display:grid;
+  grid-template-columns:232px minmax(0,1fr);
+  column-gap:72px;
+  align-items:start;
+  margin-bottom:44px;
+}
+.charity-head h2{
+  font-family:var(--font-display);
+  font-size:27px;font-weight:300;letter-spacing:-0.27px;
+  color:var(--ink);margin-bottom:10px;
+}
+.charity-head .ch-aside p{font-size:13.5px;line-height:1.7;color:var(--muted);}
+.charity-head .ch-main{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid var(--hairline);
+}
 .tag{
-  display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.15em;
-  color:var(--accent-light);border:1px solid rgba(255,107,74,0.25);
-  background:rgba(255,107,74,0.07);padding:4px 14px;border-radius:999px;
-  margin-bottom:12px;text-transform:uppercase;
+  font-family:var(--font-mono);
+  font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted-soft);
 }
-.charity-head h2{font-size:26px;color:var(--text);font-weight:700;margin-bottom:6px;}
-.charity-head p{font-size:13px;color:var(--text-muted);}
+.charity-head .ch-note{font-size:13px;color:var(--muted);}
 
-/* 公益卡片网格（4 列） */
+/* 寻人卡片：去掉盒子，靠发丝线与留白分节 */
 .charity-grid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:32px 24px;
 }
-
-/* 单张公益卡片（纵向：照片上 / 信息下） */
-.charity-card{
-  background:var(--bg-card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  box-shadow:0 20px 60px rgba(0,0,0,0.3);
-  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
-}
-.charity-card:hover{
-  border-color:var(--border-hover);
-  box-shadow:0 24px 70px rgba(0,0,0,0.45);
-  transform:translateY(-4px);
-}
+.charity-card{display:flex;flex-direction:column;}
 .cc-photo{
-  width:100%;height:200px;flex-shrink:0;
-  background:linear-gradient(160deg,rgba(255,107,74,0.12),transparent),var(--bg-elevated);
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:var(--surface-strong);
+  border-radius:4px;
   display:flex;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
+  margin-bottom:16px;
 }
 .cc-photo img{width:100%;height:100%;object-fit:cover;}
-.cc-photo .cc-placeholder{font-size:46px;color:var(--accent);opacity:0.5;}
-.cc-info{flex:1;padding:20px 22px 24px;display:flex;flex-direction:column;}
-.cc-name{font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
-.cc-meta{font-size:11.5px;color:var(--text-muted);margin-bottom:12px;}
-.cc-desc{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:18px;
-  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
-.cc-url{
-  margin-top:auto;display:inline-flex;align-items:center;gap:8px;
-  align-self:flex-start;padding:9px 20px;border-radius:999px;
-  font-size:12.5px;font-weight:700;color:var(--accent-light);
-  border:1px solid rgba(255,107,74,0.3);
-  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+.cc-placeholder{
+  font-family:var(--font-display);font-size:44px;font-weight:300;color:var(--muted-soft);
 }
-.cc-url:hover{background:rgba(255,107,74,0.1);border-color:var(--accent);}
-.charity-fallback{color:var(--text-muted);padding:40px;text-align:center;grid-column:1/-1;}
+.cc-info{display:flex;flex-direction:column;flex:1;}
+.cc-name{
+  font-size:16px;font-weight:500;color:var(--ink);
+  letter-spacing:-0.1px;margin-bottom:5px;
+}
+.cc-meta{
+  font-family:var(--font-mono);
+  font-size:11.5px;color:var(--muted-soft);margin-bottom:11px;
+}
+.cc-desc{
+  font-size:13px;line-height:1.68;color:var(--muted);
+  margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+}
+.cc-url{
+  margin-top:auto;align-self:flex-start;
+  font-size:13px;font-weight:500;color:var(--ink);
+  border-bottom:1px solid var(--hairline-strong);
+  padding-bottom:2px;
+  transition:border-color 0.2s ease;
+}
+.cc-url:hover{border-color:var(--ink);}
+.charity-fallback{
+  grid-column:1/-1;color:var(--muted);
+  padding:48px 0;font-size:14px;
+}
 
 /* ===== 页脚 ===== */
 .footer{
-  text-align:center;padding:32px 0;border-top:1px solid var(--border);
-  font-size:12px;color:var(--text-muted);
+  border-top:1px solid var(--hairline);
+  padding:26px 0;
 }
-.footer a{color:var(--text-secondary);font-weight:600;transition:color 0.2s;}
-.footer a:hover{color:var(--accent-light);}
+.footer-inner{
+  max-width:var(--wrap);margin:0 auto;padding:0 32px;
+  display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;
+  font-size:12.5px;color:var(--muted-soft);
+}
+.footer a{color:var(--muted);transition:color 0.2s ease;}
+.footer a:hover{color:var(--ink);}
 
 /* ===== 响应式 ===== */
-@media (max-width:960px){
-  .charity-grid{grid-template-columns:repeat(2,1fr);}
+@media (max-width:1080px){
+  .charity-head{grid-template-columns:200px minmax(0,1fr);column-gap:48px;}
+  .charity-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width:860px){
+  .nf-title{font-size:82px;}
+  .nf-title small{font-size:27px;}
+  .charity-head{display:block;}
+  .charity-head .ch-aside{margin-bottom:22px;}
+  .charity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;}
 }
 @media (max-width:640px){
-  .code-404{font-size:80px;}
-  .charity-grid{grid-template-columns:1fr;}
-  .topbar{padding:12px 18px;}
-  .wrap{padding:0 16px;}
-  .hero-404{padding:56px 0 28px;}
+  .topbar{padding:0 18px;height:58px;}
+  .wrap{padding:0 18px;}
+  .footer-inner{padding:0 18px;}
+  .notfound{padding:64px 0 60px;}
+  .nf-title{font-size:64px;}
+  .nf-title small{font-size:23px;margin-top:14px;}
+  .nf-lede{font-size:15.5px;}
+  .charity{padding:44px 0 64px;}
+  .charity-head h2{font-size:23px;}
+  .charity-grid{grid-template-columns:1fr;gap:32px;}
+  .cc-photo{aspect-ratio:3/2;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
 }
 </style>
 </head>
 <body>
 
-<!-- 顶部导航 -->
 <nav class="topbar">
-  <div class="topbar-logo"><i>♪</i>QB音乐</div>
-  <a class="topbar-home" href="./">回到主页</a>
+  <a class="topbar-logo" href="./"><img src="logo.png" alt="">QB音乐</a>
+  <div class="topbar-right">
+    <a class="topbar-home" href="./">回到主页</a>
+  </div>
 </nav>
 
-<!-- 主内容 -->
 <main class="wrap">
-  <!-- 404 标题区 -->
-  <section class="hero-404">
-    <div class="code-404">404</div>
-    <h1>页面走丢啦</h1>
-    <p>你访问的页面不存在或已被移除。不过没关系，这里还有一件更有意义的事——帮走失的孩子回家。</p>
-    <a class="btn" href="./">回到主页</a>
+  <!-- 404 刊头 -->
+  <section class="notfound">
+    <div class="nf-kicker">Error 404</div>
+    <h1 class="nf-title">404<small>页面走丢啦</small></h1>
+    <p class="nf-lede">你访问的页面不存在或已被移除。不过没关系——这里还有一件更有意义的事：帮走失的孩子回家。</p>
+    <div class="nf-actions">
+      <a class="btn" href="./">回到主页</a>
+      <a class="btn btn-alt" href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </section>
 
-  <!-- 公益寻人区（每次随机展示 3 位） -->
+  <!-- 公益寻人（每次随机展示 4 位） -->
   <section class="charity">
     <div class="charity-head">
-      <span class="tag">公益寻人</span>
-      <h2>宝贝回家</h2>
-      <p>每多一次转发，就多一分希望</p>
+      <div class="ch-aside">
+        <h2>宝贝回家</h2>
+        <p>腾讯公益寻人项目，信息经核实发布。每多一次转发，就多一分希望。</p>
+      </div>
+      <div class="ch-main">
+        <span class="tag">公益寻人</span>
+        <span class="ch-note">每次随机展示 4 位走失儿童</span>
+      </div>
     </div>
-    <!-- 由脚本填充腾讯宝贝回家寻人数据 -->
     <div id="charityList" class="charity-grid">
       <div class="charity-fallback">正在加载寻人信息…</div>
     </div>
   </section>
 </main>
 
-<!-- 页脚 -->
 <footer class="footer">
-  &copy; 2026 QB音乐 · 宝贝回家公益合作 · <a href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener">GitHub</a>
+  <div class="footer-inner">
+    <span>&copy; 2026 QB音乐 · 宝贝回家公益合作</span>
+    <a href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener">GitHub</a>
+  </div>
 </footer>
 
 <!-- 腾讯宝贝回家寻人数据接口（仅提供数据，不接管页面） -->
@@ -212,7 +312,7 @@ a{color:inherit;text-decoration:none;}
 <script>
 /**
  * 公益404页面 — 寻人卡片渲染脚本
- * 从腾讯宝贝回家 data.js 提供的全局 jsondata.data 中随机取 3 位走失儿童，
+ * 从腾讯宝贝回家 data.js 提供的全局 jsondata.data 中随机取 4 位走失儿童，
  * 渲染进自定义 UI 网格，避免引入 page.js（page.js 会接管并重写整页导致自定义布局丢失）。
  */
 document.addEventListener('DOMContentLoaded', initCharity);
@@ -256,8 +356,8 @@ function sampleUnique(arr, n) {
  */
 function renderCharityCard(child) {
   var photo = child.child_pic
-    ? '<img src="' + escapeHtml(child.child_pic) + '" alt="' + escapeHtml(child.name) + '的照片">'
-    : '<span class="cc-placeholder">♪</span>';
+    ? '<img src="' + escapeHtml(child.child_pic) + '" alt="' + escapeHtml(child.name) + '的照片" loading="lazy">'
+    : '<span class="cc-placeholder">?</span>';
 
   return (
     '<div class="charity-card">' +

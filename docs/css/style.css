@@ -472,78 +472,67 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   6. Hero
+   6. 刊头（Masthead）
+   文字通栏在上，屏幕照横向铺开在下 —— 不是「左文右图」那套 hero 模板
    -------------------------------------------------------------------------- */
-.hero {
+.masthead {
   position: relative;
-  padding: 88px 0 104px;
+  padding: 84px 0 0;
   overflow: hidden;
 }
 
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
-  gap: 64px;
-  align-items: center;
+.masthead-kicker {
+  font-size: 12.5px;
+  letter-spacing: 0.72px;
+  color: var(--text-3);
+  margin-bottom: 30px;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.96px;
-  text-transform: uppercase;
-  color: var(--text-2);
-  background: var(--surface-strong);
-  border-radius: 9999px;
+.masthead-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.032em;
   margin-bottom: 26px;
 }
-.hero-badge::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--text-1);
-}
 
-.hero-title {
-  font-family: var(--font-display);
-  font-size: 54px;
-  line-height: 1.14;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  margin-bottom: 22px;
-}
-
-.hero-name {
+.masthead-title .mt-name {
   display: block;
-  color: var(--text-1);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--text-3);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
 }
 
-.hero-text {
+.masthead-title .mt-text {
   display: block;
-  font-size: 42px;
-  font-weight: 300;
+  font-size: 62px;
+  line-height: 1.12;
   color: var(--text-1);
-  margin-top: 8px;
-  letter-spacing: -0.035em;
+  max-width: 13em;
 }
 
-.hero-tagline {
-  font-size: 16.5px;
-  line-height: 1.68;
+.masthead-lede {
+  font-size: 17px;
+  line-height: 1.66;
   color: var(--text-2);
-  max-width: 480px;
-  margin-bottom: 34px;
+  max-width: 34em;
+  margin-bottom: 32px;
 }
 
-.hero-actions {
+.masthead-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-bottom: 72px;
+}
+
+/* 屏幕照：整幅横跨，不再挤在半栏里 */
+.masthead-screen {
+  position: relative;
+}
+.masthead-screen .hero-image-bg {
+  inset: -10% -6%;
 }
 
 /* 按钮：全药丸，油墨是唯一主色 */
@@ -586,33 +575,22 @@ button {
   border-color: var(--ink);
 }
 
-/* Hero 右侧：柔光 + 假窗口 */
-.hero-right {
-  display: flex;
-  justify-content: center;
-}
-
-.hero-image-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-}
-
-/* 粉彩光斑：只作氛围，不承载内容 */
+/* 粉彩光斑：只作氛围，不承载内容。
+   横跨整幅后改成一条很矮的横向色带，贴在屏幕照背后。 */
 .hero-image-bg {
   position: absolute;
-  inset: -18%;
-  background: radial-gradient(circle at 26% 30%, var(--orb-mint) 0%, transparent 54%),
-    radial-gradient(circle at 76% 24%, var(--orb-peach) 0%, transparent 50%),
-    radial-gradient(circle at 62% 78%, var(--orb-lavender) 0%, transparent 52%);
-  filter: blur(56px);
-  opacity: 0.62;
-  border-radius: 50%;
+  inset: -10% -6%;
+  background: radial-gradient(ellipse 60% 80% at 18% 42%, var(--orb-mint) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 75% at 84% 30%, var(--orb-peach) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 80% at 50% 88%, var(--orb-lavender) 0%, transparent 64%);
+  filter: blur(60px);
+  opacity: 0.5;
+  border-radius: 40%;
   z-index: 0;
   pointer-events: none;
 }
 [data-theme="dark"] .hero-image-bg {
-  opacity: 0.26;
+  opacity: 0.2;
 }
 
 /* 假截图窗口 */
@@ -843,238 +821,137 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   7. 通用 Section
-   左对齐标题节奏 —— 不再让六段长得一模一样
+   7. 通用 Section —— 编号栏 + 内容栏
+   编号 01–05 用等宽数字，像书里的章节号；不再有居中大标题 + 居中 label
    -------------------------------------------------------------------------- */
 .section {
-  padding: 96px 0;
+  padding: 88px 0;
+  border-top: 1px solid var(--hairline);
 }
 .section-soft {
   background: var(--canvas-soft);
 }
 
-.section-label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.96px;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: 16px;
-}
-
 .divider {
-  height: 1px;
-  background: var(--hairline);
-  max-width: var(--wrap);
-  margin: 0 auto;
-}
-
-.section-head {
-  max-width: 620px;
-  margin: 0 0 48px;
-}
-
-/* 栏位布局：标题占左栏，内容占右栏。
-   只在大屏生效，窄屏退回单列纵向流。 */
-@media (min-width: 901px) {
-  #tech .wrap,
-  #changelog .wrap,
-  #faq .wrap,
-  #install .wrap,
-  #download .wrap {
-    display: grid;
-    grid-template-columns: 244px minmax(0, 1fr);
-    grid-template-rows: min-content 1fr;
-    column-gap: 72px;
-    align-items: start;
-  }
-
-  #tech .section-label,
-  #changelog .section-label,
-  #faq .section-label,
-  #install .section-label,
-  #download .section-label {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: 12px;
-  }
-
-  #tech .section-head,
-  #changelog .section-head,
-  #faq .section-head,
-  #install .section-head,
-  #download .section-head {
-    grid-column: 1;
-    grid-row: 2;
-    margin-bottom: 0;
-    position: sticky;
-    top: 92px;
-  }
-
-  #tech .section-head h2,
-  #changelog .section-head h2,
-  #faq .section-head h2,
-  #install .section-head h2,
-  #download .section-head h2 {
-    font-size: 30px;
-  }
-
-  #tech .tech-tags,
-  #changelog .changelog-timeline,
-  #faq .faq-list,
-  #install .code-block,
-  #download .download-box {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
-  }
-
-  #tech .tech-tags {
-    padding-top: 4px;
-  }
-
-  #changelog .changelog-timeline > .changelog-item:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  #download .download-box {
-    max-width: 100%;
-  }
-}
-
-.section-head h2 {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 300;
-  line-height: 1.18;
-  letter-spacing: -0.36px;
-  margin-bottom: 12px;
-}
-
-.section-head p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text-2);
-}
-
-/* --------------------------------------------------------------------------
-   8. 功能特性
-   编辑式分栏：不用盒子，靠发丝线切分。图标与标题同行。
-   -------------------------------------------------------------------------- */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 40px;
-}
-
-.feature-card {
-  position: relative;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--hairline);
-  border-radius: 0;
-  padding: 24px 0 32px;
-  transition: border-color 0.25s ease;
-}
-.feature-card:hover {
-  border-top-color: var(--ink);
-}
-
-.fc-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  color: var(--text-3);
-  background: transparent;
-  border-radius: 0;
-  margin: 0;
-  vertical-align: -3px;
-}
-.fc-icon svg {
-  width: 17px;
-  height: 17px;
-}
-.fc-num {
   display: none;
 }
 
-.feature-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-  margin-bottom: 8px;
-  letter-spacing: -0.1px;
-}
-
-.feature-card p {
-  font-size: 14.5px;
-  line-height: 1.68;
-  color: var(--text-2);
-}
-
-/* 数字统计：一条发丝线切成三格，数字用衬线 */
-.stats-row {
+/* 分栏骨架：左窄栏放编号与标题，右宽栏放内容 */
+.wrap.split {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 64px;
-  padding-top: 32px;
-  border-top: 1px solid var(--hairline);
+  grid-template-columns: 232px minmax(0, 1fr);
+  column-gap: 72px;
+  align-items: start;
 }
 
-.stat-item {
-  padding-right: 24px;
-}
-.stat-item + .stat-item {
-  padding-left: 32px;
-  border-left: 1px solid var(--hairline);
+.split-aside {
+  position: sticky;
+  top: 96px;
 }
 
-.stat-num {
+.sec-no {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--text-4);
+  margin-bottom: 14px;
+}
+
+.split-aside h2 {
   font-family: var(--font-display);
-  font-size: 46px;
+  font-size: 27px;
   font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.96px;
-  color: var(--text-1);
-  font-variant-numeric: tabular-nums;
+  line-height: 1.22;
+  letter-spacing: -0.27px;
+  margin-bottom: 10px;
 }
 
-.stat-label {
-  font-size: 13px;
+.split-aside p {
+  font-size: 14px;
+  line-height: 1.62;
   color: var(--text-3);
-  margin-top: 10px;
-  letter-spacing: 0.16px;
+}
+
+.split-main {
+  min-width: 0;
 }
 
 /* --------------------------------------------------------------------------
-   9. 技术栈
+   8. 功能 —— 编号条目清单，一行一条
    -------------------------------------------------------------------------- */
-.tech-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 760px;
+.spec-list {
+  list-style: none;
+  border-top: 1px solid var(--hairline);
 }
 
-.tech-tag {
-  padding: 7px 15px;
-  font-size: 13.5px;
-  font-weight: 400;
-  color: var(--text-2);
-  background: transparent;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 9999px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+.spec-list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 0 28px;
+  border-bottom: 1px solid var(--hairline);
 }
-.tech-tag:hover {
+
+.spec-no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-4);
+  padding-top: 4px;
+}
+
+.spec-body h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.21px;
+  margin-bottom: 7px;
+}
+
+.spec-body p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+  max-width: 62ch;
+}
+
+/* --------------------------------------------------------------------------
+   9. 事实表 + 技术名一行
+   -------------------------------------------------------------------------- */
+.fact-table {
+  border-top: 1px solid var(--hairline);
+  margin-bottom: 30px;
+}
+
+.fact-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 24px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.fact-row dt {
+  font-size: 13.5px;
+  color: var(--text-3);
+  letter-spacing: 0.16px;
+}
+
+.fact-row dd {
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--text-1);
-  border-color: var(--ink);
+}
+
+/* 技术名：一行跑马灯似的排下来，不用彩色药丸 */
+.tech-line {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 2;
+  letter-spacing: 0.2px;
+  color: var(--text-3);
+  word-spacing: 0.4em;
 }
 
 /* --------------------------------------------------------------------------
@@ -1268,32 +1145,25 @@ button {
 .code-block {
   position: relative;
   max-width: 660px;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   background: #111110;
   border: 1px solid #26221f;
+  padding-top: 40px;
 }
 
-.cb-header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 11px 15px;
-  background: #191817;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.cb-header > span {
-  display: none;
-}
-.cbt {
-  font-size: 11.5px;
-  font-family: var(--font-mono);
-  color: #857e78;
-  letter-spacing: 0.4px;
+.code-block::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .cb-body {
-  padding: 20px;
+  padding: 18px 20px 16px;
   font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.9;
@@ -1317,7 +1187,7 @@ button {
 
 .copy-btn {
   position: absolute;
-  top: 10px;
+  top: 9px;
   right: 12px;
   padding: 5px 12px;
   font-size: 12px;
@@ -1338,55 +1208,29 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   13. 下载区
-   编辑式：不再是一个居中白盒子，跟着栏位右对齐成一整块。
+   13. 开始用 —— 两条路并列：装包 / 跑源码
    -------------------------------------------------------------------------- */
-.download-box {
-  max-width: 100%;
-  text-align: left;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--hairline);
-  border-radius: 0;
-  box-shadow: none;
-  padding-top: 32px;
+.start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: start;
 }
 
-.dl-ver {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
-  color: var(--text-2);
-  background: var(--surface-strong);
-  padding: 4px 12px;
-  border-radius: 9999px;
-  margin-bottom: 18px;
-}
-
-.download-box h3 {
+.start-option h3 {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 300;
-  letter-spacing: -0.32px;
+  letter-spacing: -0.24px;
   line-height: 1.3;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
-.dl-meta {
-  display: flex;
-  justify-content: flex-start;
-  gap: 18px;
-  font-size: 13.5px;
+.start-option > p {
+  font-size: 14px;
+  line-height: 1.62;
   color: var(--text-3);
-  margin-bottom: 30px;
-}
-.dl-meta span + span::before {
-  content: "·";
-  margin-right: 18px;
-  color: var(--text-4);
+  margin-bottom: 22px;
 }
 
 .dl-btn {
@@ -1394,9 +1238,9 @@ button {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  height: 50px;
-  padding: 0 34px;
-  font-size: 16px;
+  height: 48px;
+  padding: 0 30px;
+  font-size: 15.5px;
   font-weight: 500;
   color: var(--canvas);
   background: var(--ink);
@@ -1414,12 +1258,12 @@ button {
   transform: scale(0.985);
 }
 .icon-dl {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .hint {
-  margin-top: 20px;
+  margin-top: 16px;
   font-size: 13.5px;
   color: var(--text-3);
 }
@@ -1430,9 +1274,9 @@ button {
   text-decoration-thickness: 1px;
 }
 
-/* 下载区内容跟着左对齐，横向排成一行，不要垂在中间 */
-#download .download-box .dl-btn {
-  margin: 0;
+/* 源码块比装包按钮窄一点就够了 */
+.start-option .code-block {
+  max-width: 100%;
 }
 
 /* --------------------------------------------------------------------------
@@ -1766,37 +1610,49 @@ button {
 /* --------------------------------------------------------------------------
    18. 响应式
    -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .hero {
-    padding: 56px 0 72px;
+/* 中型屏：分栏收窄 */
+@media (max-width: 1080px) {
+  .wrap.split {
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 48px;
   }
-  .hero-inner {
+  .start-grid {
     grid-template-columns: 1fr;
-    gap: 52px;
+    gap: 40px;
   }
-  .hero-title {
-    font-size: 42px;
+}
+
+/* 单栏：分栏结构整体拆开，编号栏变成区块抬头 */
+@media (max-width: 860px) {
+  .wrap.split {
+    display: block;
   }
-  .hero-text {
-    font-size: 32px;
+  .split-aside {
+    position: static;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
   }
-  .hero-right {
-    order: 1;
+  .split-aside h2 {
+    font-size: 24px;
   }
-  .hero-image-wrap {
-    max-width: 380px;
+  .masthead {
+    padding-top: 56px;
   }
-  .features-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .masthead-title .mt-text {
+    font-size: 40px;
+  }
+  .masthead-title .mt-name {
+    font-size: 24px;
+  }
+  .masthead-lede {
+    font-size: 16px;
+  }
+  .masthead-actions {
+    margin-bottom: 52px;
   }
   .section {
-    padding: 76px 0;
-  }
-  .section-head h2 {
-    font-size: 30px;
-  }
-  .stat-num {
-    font-size: 38px;
+    padding: 64px 0;
   }
 }
 
@@ -1850,70 +1706,66 @@ button {
     justify-content: center;
   }
 
-  .hero-title {
-    font-size: 33px;
+  .masthead-title .mt-text {
+    font-size: 31px;
   }
-  .hero-text {
-    font-size: 25px;
+  .masthead-title .mt-name {
+    font-size: 21px;
   }
-  .hero-tagline {
+  .masthead-lede {
     font-size: 15.5px;
   }
-  .hero-actions {
+  .masthead-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 26px;
+    margin-bottom: 44px;
   }
-  .hero-actions .btn {
+  .masthead-actions .btn {
     min-width: 0;
     height: 44px;
     font-size: 14.5px;
   }
-  .hero-actions .btn-brand {
+  .masthead-actions .btn-brand {
     grid-column: 1 / -1;
   }
 
-  .features-grid {
-    grid-template-columns: 1fr;
+  /* 清单行：编号缩窄 */
+  .spec-list li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 0 24px;
+  }
+  .spec-body h3 {
+    font-size: 19px;
   }
 
-  .stats-row {
+  /* 事实表：标签换行到数值上方 */
+  .fact-row {
     grid-template-columns: 1fr;
-    margin-top: 48px;
-    padding-top: 0;
-    border-top: 0;
+    gap: 4px;
+    padding: 14px 0;
   }
-  .stat-item {
-    padding: 20px 0;
-    border-top: 1px solid var(--hairline);
-  }
-  .stat-item + .stat-item {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .stat-num {
-    font-size: 34px;
+  .fact-row dt {
+    font-size: 12.5px;
   }
 
-  .section {
-    padding: 60px 0;
+  .split-aside h2 {
+    font-size: 22px;
   }
-  .section-head {
-    margin-bottom: 36px;
+  .sec-no {
+    margin-bottom: 10px;
   }
-  .section-head h2 {
-    font-size: 26px;
+
+  .start-grid {
+    gap: 34px;
+  }
+  .start-option h3 {
+    font-size: 21px;
   }
 
   .dl-charity-list {
     grid-template-columns: 1fr;
-  }
-  .download-box {
-    padding: 38px 24px;
-  }
-  .download-box h3 {
-    font-size: 23px;
   }
   .dl-fallback-card {
     padding: 28px 22px;

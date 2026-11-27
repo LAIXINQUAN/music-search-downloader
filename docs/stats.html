@@ -3,174 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f5">
 <title>访问统计 · QB音乐</title>
 <meta name="description" content="QB音乐项目官网访问统计中心：实时展示网页累计总访问量、近期访问趋势与访问者来源位置分布，支持按国家、省份、城市多维度查看访问图表，统计数据由不蒜子与StatCounter统计服务提供，每日自动更新，帮助站长掌握访客来源，直观了解站点运营状况。所有统计数据公开透明，由第三方统计服务采集，访客隐私得到保护。">
 <meta name="robots" content="noindex, nofollow">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('qb_theme');
+    if (!t) {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0c0a09' : '#f5f5f5');
+  } catch (e) {}
+})();
+</script>
 <style>
-  /* ============================================================
-     访问统计二级页 — 暗色风格，与主站一致
-     ============================================================ */
-  :root {
-    --bg: #0a0a0f;
-    --bg-card: #14141e;
-    --border: #1e1e2e;
-    --border-hover: #2a2a40;
-    --text: #e2e2ea;
-    --text-secondary: #8686a0;
-    --text-muted: #585870;
-    --accent: #ff6b4a;
-    --accent-light: #ff8a6f;
-    --accent-glow: rgba(255, 107, 74, 0.15);
-    --radius-lg: 16px;
-    --radius-sm: 6px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    background: var(--bg);
-    color: var(--text-secondary);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+:root{
+  --canvas:#f5f5f5;
+  --canvas-soft:#fafafa;
+  --surface:#ffffff;
+  --surface-strong:#f0efed;
+  --ink:#0c0a09;
+  --body:#4e4e4e;
+  --muted:#777169;
+  --muted-soft:#a8a29e;
+  --hairline:#e7e5e4;
+  --hairline-strong:#d6d3d1;
+  --accent:#292524;
+  --accent-ink:#fafaf9;
+  --font-display:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman","宋体",serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --wrap:1200px;
+}
+[data-theme="dark"]{
+  --canvas:#0c0a09;
+  --canvas-soft:#131110;
+  --surface:#1c1917;
+  --surface-strong:#26221f;
+  --ink:#fafaf9;
+  --body:#a8a29e;
+  --muted:#8c857f;
+  --muted-soft:#57534e;
+  --hairline:#26221f;
+  --hairline-strong:#3a3431;
+  --accent:#fafaf9;
+  --accent-ink:#0c0a09;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:0.01em;
+  background:var(--canvas);
+  color:var(--body);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:background 0.3s ease,color 0.3s ease;
+}
+a{color:inherit;text-decoration:none;}
 
-  /* 镜像提示条（与主站横幅一致） */
-  .mirror-bar {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    height: 38px;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-size: 13px;
-    color: #fff;
-    background: linear-gradient(90deg, #ff6b4a, #a78bfa);
-  }
-  .mirror-bar.show { display: flex; }
-  .mirror-bar .tag { font-weight: 700; }
+/* ===== 镜像提示条 ===== */
+.mirror-bar{
+  display:none;
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:38px;align-items:center;justify-content:center;gap:10px;
+  font-size:12.5px;
+  background:var(--surface-strong);
+  color:var(--body);
+  border-bottom:1px solid var(--hairline);
+}
+.mirror-bar.show{display:flex;}
+.mirror-bar .tag{
+  font-family:var(--font-mono);
+  font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted-soft);
+}
 
-  /* 顶栏 */
-  .topbar {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 28px;
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar .back {
-    font-size: 14px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.2s;
-    white-space: nowrap;
-  }
-  .topbar .back:hover { color: var(--accent-light); }
-  .topbar h1 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: 0.02em;
-  }
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:64px;
+  background:var(--canvas);
+  border-bottom:1px solid var(--hairline);
+  transition:background 0.3s ease,border-color 0.3s ease;
+}
+.topbar-left{display:flex;align-items:center;gap:14px;}
+.topbar-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-0.15px;
+}
+.topbar-logo img{width:24px;height:24px;border-radius:5px;}
+.topbar .back{
+  font-size:13.5px;font-weight:500;color:var(--body);
+  height:36px;display:inline-flex;align-items:center;
+  padding:0 18px;border:1px solid var(--hairline-strong);border-radius:9999px;
+  transition:border-color 0.2s ease,color 0.2s ease;
+}
+.topbar .back:hover{border-color:var(--ink);color:var(--ink);}
+.topbar h1{
+  font-family:var(--font-mono);
+  font-size:12px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted-soft);
+}
 
-  .wrap {
-    flex: 1;
-    width: 100%;
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 34px 24px 60px;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
+/* ===== 容器 ===== */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px;width:100%;flex:1;}
 
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 30px 34px;
-  }
-  .card h2 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .card h2::before {
-    content: "";
-    width: 4px;
-    height: 16px;
-    border-radius: 2px;
-    background: var(--accent);
-  }
+/* ===== 刊头 ===== */
+.stats-head{padding:88px 0 64px;}
+.stats-kicker{
+  font-family:var(--font-mono);
+  font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted-soft);margin-bottom:26px;
+}
+.stats-title{
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:56px;
+  line-height:1.1;
+  letter-spacing:-0.032em;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+.stats-lede{
+  font-size:16.5px;line-height:1.75;color:var(--body);max-width:54ch;
+}
 
-  /* 总访问量 */
-  .total-num {
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-  .total-num em {
-    font-style: normal;
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-left: 10px;
-  }
-  .card .sub { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+/* ===== 数据区：编号栏 + 内容栏 ===== */
+.block{
+  padding:56px 0;
+  border-top:1px solid var(--hairline);
+}
+.block-inner{
+  display:grid;
+  grid-template-columns:232px minmax(0,1fr);
+  column-gap:72px;
+  align-items:start;
+}
+.block-aside h2{
+  font-family:var(--font-display);
+  font-size:27px;font-weight:300;letter-spacing:-0.27px;
+  color:var(--ink);margin-bottom:10px;
+}
+.block-aside p{font-size:13.5px;line-height:1.7;color:var(--muted);}
+.block-aside .unit{
+  display:block;margin-top:16px;
+  font-family:var(--font-mono);
+  font-size:11.5px;color:var(--muted-soft);
+}
 
-  /* 位置统计 */
-  .loc-frame {
-    position: relative;
-    min-height: 340px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: #0e0e16;
-    overflow: hidden;
-  }
-  .loc-iframe {
-    display: block;
-    width: 100%;
-    height: 420px;
-    border: none;
-  }
-  .loc-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-align: center;
-    padding: 24px;
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-  .loc-placeholder .small { font-size: 12px; opacity: 0.75; max-width: 380px; }
+/* 总访问量：大数字用衬线细字重，去掉卡片 */
+.total-num{
+  font-family:var(--font-display);
+  font-size:82px;
+  font-weight:300;
+  line-height:1;
+  letter-spacing:-0.045em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--hairline);
+}
+.total-num em{
+  font-style:normal;
+  font-family:var(--font-sans);
+  font-size:15px;font-weight:400;
+  letter-spacing:0;
+  color:var(--muted-soft);
+  margin-left:14px;
+  vertical-align:0.14em;
+}
+.block-note{font-size:13px;color:var(--muted-soft);margin-top:16px;}
 
-  .page-foot {
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-muted);
-    padding-top: 8px;
-  }
+/* 位置统计：去盒子，等宽发丝线框 */
+.loc-frame{
+  position:relative;
+  min-height:360px;
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  background:var(--canvas-soft);
+  overflow:hidden;
+}
+.loc-iframe{
+  display:block;width:100%;height:440px;border:none;
+  background:#fff;
+}
+.loc-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;text-align:center;padding:24px;
+  color:var(--muted);font-size:13.5px;
+}
+.loc-placeholder .small{font-size:12px;color:var(--muted-soft);max-width:380px;line-height:1.65;}
+.loc-load{
+  font-family:var(--font-sans);
+  font-size:13.5px;font-weight:500;
+  color:var(--accent-ink);background:var(--accent);
+  border:1px solid var(--accent);border-radius:9999px;
+  height:38px;padding:0 22px;margin:6px 0 4px;
+  cursor:pointer;
+  transition:opacity 0.2s ease;
+}
+.loc-load:hover{opacity:0.86;}
 
-  @media (max-width: 640px) {
-    .total-num { font-size: 46px; }
-    .card { padding: 22px 20px; }
-    .loc-iframe { height: 360px; }
-    .topbar h1 { font-size: 17px; }
-  }
+/* ===== 页脚 ===== */
+.footer{border-top:1px solid var(--hairline);padding:26px 0;}
+.footer-inner{
+  max-width:var(--wrap);margin:0 auto;padding:0 32px;
+  display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;
+  font-size:12.5px;color:var(--muted-soft);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:1080px){
+  .block-inner{grid-template-columns:200px minmax(0,1fr);column-gap:48px;}
+}
+@media (max-width:860px){
+  .stats-title{font-size:44px;}
+  .block-inner{display:block;}
+  .block-aside{margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--hairline);}
+  .block-aside h2{font-size:23px;}
+  .total-num{font-size:64px;}
+}
+@media (max-width:640px){
+  .topbar{padding:0 18px;height:58px;}
+  .topbar h1{display:none;}
+  .wrap{padding:0 18px;}
+  .footer-inner{padding:0 18px;}
+  .stats-head{padding:56px 0 44px;}
+  .stats-title{font-size:34px;}
+  .stats-lede{font-size:15.5px;}
+  .block{padding:44px 0;}
+  .total-num{font-size:52px;}
+  .loc-iframe{height:380px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
 </style>
 </head>
 <body>
@@ -182,31 +260,61 @@
 </div>
 
 <header class="topbar">
+  <div class="topbar-left">
+    <a class="topbar-logo" href="./"><img src="logo.png" alt="">QB音乐</a>
+    <h1>访问统计</h1>
+  </div>
   <a class="back" href="./">← 返回主页</a>
-  <h1>访问统计</h1>
 </header>
 
 <main class="wrap">
 
-  <section class="card">
-    <h2>总访问量</h2>
-    <div class="total-num"><span id="busuanzi_value_site_pv">—</span><em>次</em></div>
-    <p class="sub">自统计启用之日起的累计页面访问次数（由不蒜子提供）</p>
+  <section class="stats-head">
+    <div class="stats-kicker">Site Stats</div>
+    <h2 class="stats-title">访问统计</h2>
+    <p class="stats-lede">这个站点被看了多少次、来自哪里。数据由不蒜子与 StatCounter 采集，每日更新。</p>
   </section>
 
-  <section class="card">
-    <h2>访问位置分布</h2>
-    <div class="loc-frame" id="locFrame">
-      <div class="loc-placeholder" id="locPlaceholder">
-        <p>位置统计尚未启用</p>
-        <p class="small">注册 StatCounter（statcounter.com，免费）后将统计项目编号填入本页脚本常量，即可显示按地区分布的访问图表。</p>
+  <section class="block">
+    <div class="block-inner">
+      <div class="block-aside">
+        <h2>总访问量</h2>
+        <p>自统计启用之日起的累计页面访问次数。</p>
+        <span class="unit">Source · 不蒜子</span>
+      </div>
+      <div>
+        <div class="total-num"><span id="busuanzi_value_site_pv">—</span><em>次</em></div>
+        <p class="block-note sub">仅统计真实页面访问，不含爬虫与预加载。</p>
       </div>
     </div>
   </section>
 
-  <div class="page-foot">© LAIXINGQUAN · QB音乐 专有许可（仅限非商业使用）</div>
+  <section class="block">
+    <div class="block-inner">
+      <div class="block-aside">
+        <h2>访问位置分布</h2>
+        <p>按国家、省份与城市维度查看访客来源。</p>
+        <span class="unit">Source · StatCounter</span>
+      </div>
+      <div>
+        <div class="loc-frame" id="locFrame">
+          <div class="loc-placeholder" id="locPlaceholder">
+            <p>位置统计尚未启用</p>
+            <p class="small">注册 StatCounter（statcounter.com，免费）后将统计项目编号填入本页脚本常量，即可显示按地区分布的访问图表。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© LAIXINGQUAN · QB音乐 专有许可（仅限非商业使用）</span>
+    <a href="./">返回主页</a>
+  </div>
+</footer>
 
 <!-- 不蒜子：总访问量统计 -->
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
@@ -239,49 +347,51 @@
     s.type = "text/javascript";
     s.src = "https://www.statcounter.com/counter/counter.js";
     document.head.appendChild(s);
-    // 公开统计图表（含按地区分布，guest 免登录访问）
-    var frame = document.createElement("iframe");
-    frame.className = "loc-iframe";
-    frame.src = "https://statcounter.com/p" + STATCOUNTER_PROJECT + "/summary/?guest=1";
-    frame.title = "访问位置统计";
-    document.getElementById("locFrame").appendChild(frame);
+
+    // 图表按需载入：先给一个安静的入口，点击后再注入 StatCounter iframe，
+    // 避免第三方面板的试用横幅直接占用首屏。
+    var loc = document.getElementById("locFrame");
     var ph = document.getElementById("locPlaceholder");
-    if (ph) ph.style.display = "none";
+    if (ph) {
+      ph.innerHTML = '<p>位置分布图表由 StatCounter 提供</p>' +
+        '<button type="button" class="loc-load" id="locLoad">载入图表</button>' +
+        '<p class="small">载入后会嵌入 StatCounter 的公开统计面板（guest 模式，无需登录）。</p>';
+      var btn = document.getElementById("locLoad");
+      if (btn) btn.addEventListener("click", function () {
+        if (ph.parentNode) ph.parentNode.removeChild(ph);
+        var frame = document.createElement("iframe");
+        frame.className = "loc-iframe";
+        frame.src = "https://statcounter.com/p" + STATCOUNTER_PROJECT + "/summary/?guest=1";
+        frame.title = "访问位置统计";
+        loc.appendChild(frame);
+        var tip = document.createElement("div");
+        tip.className = "loc-placeholder";
+        tip.innerHTML = "<p>图表加载中…</p>";
+        loc.insertBefore(tip, frame);
+        frame.addEventListener("load", function () {
+          if (tip.parentNode) tip.parentNode.removeChild(tip);
+        });
+        setTimeout(function () {
+          if (tip.parentNode) {
+            tip.innerHTML = "<p>位置统计加载超时</p><p class=\"small\">StatCounter 服务响应较慢，请稍后重试。</p>";
+          }
+        }, 15000);
+      });
+    }
   })();
 
   /* ============================================================
      统计服务降级处理（第三方服务故障时避免无限加载）
-     1) 不蒜子 API 不可用时，10 秒后把"总访问量"提示为暂不可用；
-     2) 位置统计 iframe 加载完成前显示"加载中"，超时显示提示。
+     不蒜子 API 不可用时，10 秒后把"总访问量"提示为暂不可用。
      ============================================================ */
   (function () {
-    // 总访问量：不蒜子 10 秒内未填充数据则提示服务不可用
     var pv = document.getElementById("busuanzi_value_site_pv");
-    var sub = document.querySelector(".card .sub");
+    var sub = document.querySelector(".block-note.sub");
     setTimeout(function () {
       if (pv && pv.textContent.replace(/\s/g, "") === "—") {
         if (sub) sub.textContent = "统计服务（不蒜子）暂时不可用，请稍后刷新页面重试。";
       }
     }, 10000);
-  })();
-
-  (function () {
-    // 位置统计：iframe 加载完成前显示"加载中"，15 秒未完成则提示超时
-    var frame = document.querySelector(".loc-iframe");
-    var loc = document.getElementById("locFrame");
-    if (!frame || !loc) return;
-    var tip = document.createElement("div");
-    tip.className = "loc-placeholder";
-    tip.innerHTML = "<p>位置统计加载中…</p>";
-    loc.insertBefore(tip, frame);
-    frame.addEventListener("load", function () {
-      if (tip.parentNode) tip.parentNode.removeChild(tip);
-    });
-    setTimeout(function () {
-      if (tip.parentNode) {
-        tip.innerHTML = "<p>位置统计加载超时</p><p class=\"small\">StatCounter 服务响应较慢，请稍后刷新重试。</p>";
-      }
-    }, 15000);
   })();
 </script>
 
