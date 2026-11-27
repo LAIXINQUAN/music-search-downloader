@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QB音乐</title>
 <meta name="description" content="QB音乐免费开源Windows音乐客户端，聚合多平台音源，支持在线播放、无损下载、桌面歌词与音效增强，开箱即用。">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#f6f7f9">
 <!-- Bing 站长验证（镜像站提交收录用） -->
 <meta name="msvalidate.01" content="EF0ED90C6B178AA56BBB5E2D2E3F2A98" />
 <!-- canonical：由脚本按当前域名自动切换（GitHub 源站 → 源站地址；Cloudflare 镜像 → 镜像地址） -->
@@ -18,10 +18,10 @@
 <meta property="og:url" content="https://laixinquan.github.io/music-search-downloader/" id="ogUrl">
 <meta property="og:image" content="https://laixinquan.github.io/music-search-downloader/og-cover.jpg">
 <meta property="og:locale" content="zh_CN">
-<!-- 基础 SEO Meta：显式声明抓取策略 + 作者（GitHub Pages 无法自定义响应头，用 meta 补充） -->
+<!-- 基础 SEO Meta：显式声明抓取策略 + 作者 -->
 <meta name="robots" content="index, follow">
 <meta name="author" content="LAIXINGQUAN">
-<!-- Twitter Card（社交分享卡片） -->
+<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QB音乐">
 <meta name="twitter:description" content="免费开源的 Windows 音乐下载软件，聚合酷我、QQ音乐、网易云等多平台，支持在线播放、无损下载、桌面歌词。">
@@ -55,7 +55,7 @@
 </head>
 <body>
 
-<!-- 镜像站提示横幅（仅 Cloudflare Pages 镜像域名显示，GitHub 源站不显示） -->
+<!-- 镜像站提示横幅（仅 Cloudflare Pages 镜像域名显示） -->
 <div class="mirror-banner" id="mirrorBanner" hidden>
   <div class="mirror-banner-inner">
     <span class="mirror-badge" data-i18n="mirrorBadge">镜像</span>
@@ -68,37 +68,11 @@
 <!-- 滚动进度条 -->
 <div class="scroll-progress-bar"></div>
 
-<!-- 预加载动画 -->
-<div id="preloader">
-  <div class="preloader-eq">
-    <b></b><b></b><b></b><b></b><b></b><b></b><b></b>
-  </div>
-  <div class="preloader-text">QB MUSIC</div>
-</div>
-
-<!-- 环境光背景 -->
-<div class="ambient-bg">
-  <div class="ambient-orb"></div>
-  <div class="ambient-orb"></div>
-  <div class="ambient-orb"></div>
-</div>
-<div class="noise-overlay"></div>
-<div class="grid-lines"></div>
-
-<!-- 鼠标聚光灯 -->
-<div class="spotlight"></div>
-
-<!-- 底部波形可视化 -->
-<canvas id="waveformCanvas"></canvas>
-
-<!-- 浮动音符容器 -->
-<div id="notesContainer"></div>
-
 <!-- 顶部导航 -->
 <nav class="topbar" id="topbar">
   <div class="topbar-logo">
     <img src="logo.png" alt="QB音乐图标">
-    QB音乐
+    <span>QB音乐</span>
   </div>
   <button class="mobile-menu-btn" aria-label="菜单">
     <span></span><span></span><span></span>
@@ -112,50 +86,52 @@
     <a href="https://laixinqb.feishu.cn/docx/B3j6dplwFohsFYxI9yQcT9KFnQd" target="_blank" rel="noopener" data-i18n="navDocs">文档</a>
     <a href="#download" data-section="download" data-i18n="navDownload">下载</a>
   </div>
-  <!-- 语言切换控件 -->
-  <div class="lang-switch" id="language">
-    <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-    </svg>
-    <span class="lang-current">中文</span>
-    <svg class="lang-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-    <div class="lang-menu">
-      <button type="button" data-lang="zh">简体中文</button>
-      <button type="button" data-lang="en">English</button>
+  <div class="topbar-right">
+    <!-- 语言切换控件 -->
+    <div class="lang-switch" id="language">
+      <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span class="lang-current">中文</span>
+      <svg class="lang-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      <div class="lang-menu">
+        <button type="button" data-lang="zh">简体中文</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
     </div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题">
+      <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a class="topbar-gh" href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      <span>GitHub</span>
+    </a>
   </div>
-  <a class="topbar-gh" href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener">GitHub</a>
 </nav>
 
 <!-- Hero 区域 -->
-<div class="wrap">
-  <div class="hero">
-    <!-- Hero 粒子画布 -->
-    <canvas id="heroParticles"></canvas>
-    <div class="hero-left reveal">
-      <div class="ver" data-i18n="heroVer">Windows · v3.8.0</div>
-      <h1 data-i18n="heroTitle" data-i18n-html>在桌面<em>听歌</em>，<br>就这么简单</h1>
-      <p class="subtitle" data-i18n="heroSub">一个免费、开源的 Windows 音乐下载软件，聚合酷我、QQ音乐、网易云等多个平台，搜歌、在线播放、无损下载全搞定。</p>
-      <div class="typewriter-wrap">
-        <span class="typewriter-text"></span><span class="cursor"></span>
-      </div>
-      <div class="hero-btns">
-        <a class="btn-primary" href="#download">
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge reveal" data-i18n="heroVer">Windows · v3.8.0</div>
+      <h1 class="hero-title reveal">
+        <span class="hero-name">QB音乐</span>
+        <span class="hero-text" data-i18n="heroText">在桌面听歌，就这么简单</span>
+      </h1>
+      <p class="hero-tagline reveal" data-i18n="heroSub">一个免费、开源的 Windows 音乐下载软件，聚合酷我、QQ音乐、网易云等多个平台，搜歌、在线播放、无损下载全搞定。</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-brand" href="#download">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="heroDownload">下载 v3.8.0</span>
         </a>
-        <a class="btn-secondary" href="https://laixinqb.feishu.cn/docx/B3j6dplwFohsFYxI9yQcT9KFnQd" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-          <span data-i18n="heroDocs">查看文档</span>
-        </a>
-        <a class="btn-secondary" href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          <span data-i18n="heroSource">查看源码</span>
-        </a>
+        <a class="btn btn-alt" href="https://laixinqb.feishu.cn/docx/B3j6dplwFohsFYxI9yQcT9KFnQd" target="_blank" rel="noopener" data-i18n="heroDocs">查看文档</a>
+        <a class="btn btn-alt" href="https://github.com/LAIXINQUAN/music-search-downloader" target="_blank" rel="noopener" data-i18n="heroSource">查看源码</a>
       </div>
     </div>
-    <div class="hero-right reveal reveal-d1">
-      <div class="tilt-wrapper">
+    <div class="hero-right reveal">
+      <div class="hero-image-wrap">
+        <div class="hero-image-bg"></div>
         <div class="app-window">
           <div class="window-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -168,30 +144,25 @@
               <div class="win-tab" data-tab="downloads" data-i18n="wtDl">下载</div>
               <div class="win-tab" data-tab="local" data-i18n="wtLocal">本地</div>
             </div>
-            <!-- 搜索面板 -->
             <div class="win-panel active" data-panel="search">
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#ff6b4a,#ff8a6f)"></div><div class="info"><div class="n" style="width:65%"></div><div class="a"></div></div><div class="dur"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#60a5fa,#93c5fd)"></div><div class="info"><div class="n" style="width:50%"></div><div class="a" style="width:45%"></div></div><div class="dur"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#fbbf24,#fcd34d)"></div><div class="info"><div class="n" style="width:55%"></div><div class="a" style="width:40%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#e8f1fd"></div><div class="info"><div class="n" style="width:65%"></div><div class="a"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#eaf3ee"></div><div class="info"><div class="n" style="width:50%"></div><div class="a" style="width:45%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#fdf2e3"></div><div class="info"><div class="n" style="width:55%"></div><div class="a" style="width:40%"></div></div><div class="dur"></div></div>
             </div>
-            <!-- 热门面板 -->
             <div class="win-panel" data-panel="hot">
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#a78bfa,#c4b5fd)"></div><div class="info"><div class="n" style="width:70%"></div><div class="a" style="width:50%"></div></div><div class="dur"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#4ade80,#86efac)"></div><div class="info"><div class="n" style="width:58%"></div><div class="a" style="width:42%"></div></div><div class="dur"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#f472b6,#f9a8d4)"></div><div class="info"><div class="n" style="width:62%"></div><div class="a" style="width:35%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#f1ecfa"></div><div class="info"><div class="n" style="width:70%"></div><div class="a" style="width:50%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#e6f4ea"></div><div class="info"><div class="n" style="width:58%"></div><div class="a" style="width:42%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#fbeef3"></div><div class="info"><div class="n" style="width:62%"></div><div class="a" style="width:35%"></div></div><div class="dur"></div></div>
             </div>
-            <!-- 下载面板 -->
             <div class="win-panel" data-panel="downloads">
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#fb923c,#fdba74)"></div><div class="info"><div class="n" style="width:45%"></div><div class="a" style="width:30%"></div></div><div class="dur" style="background:var(--accent);width:36px;border-radius:3px;height:7px"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#818cf8,#a5b4fc)"></div><div class="info"><div class="n" style="width:55%"></div><div class="a" style="width:38%"></div></div><div class="dur" style="background:var(--accent);width:22px;border-radius:3px;height:7px"></div></div>
+              <div class="win-row"><div class="cov" style="background:#eaf1f8"></div><div class="info"><div class="n" style="width:45%"></div><div class="a" style="width:30%"></div></div><div class="dur" style="background:var(--brand-3);width:36px;border-radius:3px;height:7px"></div></div>
+              <div class="win-row"><div class="cov" style="background:#eef0f6"></div><div class="info"><div class="n" style="width:55%"></div><div class="a" style="width:38%"></div></div><div class="dur" style="background:var(--brand-3);width:22px;border-radius:3px;height:7px"></div></div>
             </div>
-            <!-- 本地面板 -->
             <div class="win-panel" data-panel="local">
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#2dd4bf,#5eead4)"></div><div class="info"><div class="n" style="width:60%"></div><div class="a" style="width:44%"></div></div><div class="dur"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#eab308,#facc15)"></div><div class="info"><div class="n" style="width:48%"></div><div class="a" style="width:36%"></div></div><div class="dur"></div></div>
-              <div class="win-row"><div class="cov" style="background:linear-gradient(135deg,#ef4444,#fca5a5)"></div><div class="info"><div class="n" style="width:52%"></div><div class="a" style="width:40%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#e7f3f2"></div><div class="info"><div class="n" style="width:60%"></div><div class="a" style="width:44%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#faf4df"></div><div class="info"><div class="n" style="width:48%"></div><div class="a" style="width:36%"></div></div><div class="dur"></div></div>
+              <div class="win-row"><div class="cov" style="background:#fbeae8"></div><div class="info"><div class="n" style="width:52%"></div><div class="a" style="width:40%"></div></div><div class="dur"></div></div>
             </div>
-            <!-- 播放器 -->
             <div class="win-player">
               <div class="eq"><b></b><b></b><b></b><b></b><b></b></div>
               <div class="pc"></div>
@@ -204,85 +175,43 @@
       </div>
     </div>
   </div>
-</div>
+</header>
 
 <!-- 功能特性 -->
-<div class="section" id="features">
+<section class="section" id="features">
   <div class="wrap">
     <div class="section-label reveal">Features</div>
-    <h2 class="reveal reveal-d1" data-i18n="featTitle">能做什么</h2>
-    <p class="section-desc reveal reveal-d1" data-i18n="featDesc">一个客户端，覆盖你日常听歌的所有需求。</p>
+    <div class="section-head reveal">
+      <h2 data-i18n="featTitle">能做什么</h2>
+      <p data-i18n="featDesc">一个客户端，覆盖你日常听歌的所有需求。</p>
+    </div>
     <div class="features-grid">
-      <div class="feature-card reveal reveal-d1">
-        <span class="fc-icon">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="22" cy="22" r="8"/><line x1="33" y1="33" x2="40" y2="40"/>
-            <line x1="8" y1="22" x2="14" y2="22" opacity="0.4"/><line x1="22" y1="8" x2="22" y2="14" opacity="0.4"/>
-          </svg>
-        </span>
-        <div class="fc-num">01</div>
-        <h3 data-i18n="f1Title">多源聚合搜索</h3>
+      <div class="feature-card reveal">
+        <h3><span class="fc-icon"> <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="22" cy="22" r="8"/><line x1="33" y1="33" x2="40" y2="40"/> <line x1="8" y1="22" x2="14" y2="22" opacity="0.4"/><line x1="22" y1="8" x2="22" y2="14" opacity="0.4"/> </svg> </span><span data-i18n="f1Title">多源聚合搜索</span></h3>
         <p data-i18n="f1Desc">接入了歌曲宝、酷我、酷狗、QQ音乐、网易云等平台，一首歌能搜出多个来源的结果，不怕找不到。</p>
       </div>
-      <div class="feature-card reveal reveal-d2">
-        <span class="fc-icon">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 6 L14 42" opacity="0.4"/><path d="M34 6 L34 42" opacity="0.4"/>
-            <rect x="4" y="10" width="8" height="28" rx="2"/><rect x="14" y="4" width="8" height="36" rx="2"/><rect x="24" y="14" width="8" height="20" rx="2"/><rect x="34" y="8" width="8" height="32" rx="2"/>
-          </svg>
-        </span>
-        <div class="fc-num">02</div>
-        <h3 data-i18n="f2Title">在线播放 + 音效增强</h3>
+      <div class="feature-card reveal">
+        <h3><span class="fc-icon"> <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M14 6 L14 42" opacity="0.4"/><path d="M34 6 L34 42" opacity="0.4"/> <rect x="4" y="10" width="8" height="28" rx="2"/><rect x="14" y="4" width="8" height="36" rx="2"/><rect x="24" y="14" width="8" height="20" rx="2"/><rect x="34" y="8" width="8" height="32" rx="2"/> </svg> </span><span data-i18n="f2Title">在线播放 + 音效增强</span></h3>
         <p data-i18n="f2Desc">搜到直接听，支持 5 段均衡器、母带处理、环绕声效果，还有个炫酷的 3D 粒子频谱可视化。</p>
       </div>
-      <div class="feature-card reveal reveal-d3">
-        <span class="fc-icon">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M24 4 L24 30"/><polyline points="16 22 24 30 32 22"/>
-            <path d="M10 38 L38 38" opacity="0.4"/>
-          </svg>
-        </span>
-        <div class="fc-num">03</div>
-        <h3 data-i18n="f3Title">多音质下载</h3>
+      <div class="feature-card reveal">
+        <h3><span class="fc-icon"> <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M24 4 L24 30"/><polyline points="16 22 24 30 32 22"/> <path d="M10 38 L38 38" opacity="0.4"/> </svg> </span><span data-i18n="f3Title">多音质下载</span></h3>
         <p data-i18n="f3Desc">标准、高清、无损三种音质随心选，下载列表管理，进度实时显示，缓存到本地随时听。</p>
       </div>
-      <div class="feature-card reveal reveal-d4">
-        <span class="fc-icon">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="24" cy="24" r="16"/><path d="M24 4 L24 8 M24 40 L24 44 M4 24 L8 24 M40 24 L44 24" opacity="0.5"/>
-            <circle cx="24" cy="24" r="8" fill="currentColor" opacity="0.15"/>
-          </svg>
-        </span>
-        <div class="fc-num">04</div>
-        <h3 data-i18n="f4Title">明暗主题切换</h3>
+      <div class="feature-card reveal">
+        <h3><span class="fc-icon"> <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="24" cy="24" r="16"/><path d="M24 4 L24 8 M24 40 L24 44 M4 24 L8 24 M40 24 L44 24" opacity="0.5"/> <circle cx="24" cy="24" r="8" fill="currentColor" opacity="0.15"/> </svg> </span><span data-i18n="f4Title">明暗主题切换</span></h3>
         <p data-i18n="f4Desc">浅色 / 深色一键切换，晚上听歌不刺眼，白天也清晰。</p>
       </div>
-      <div class="feature-card reveal reveal-d5">
-        <span class="fc-icon">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="8" y="6" width="32" height="36" rx="3"/><rect x="12" y="14" width="24" height="16" rx="1"/>
-            <line x1="18" y1="34" x2="30" y2="34" opacity="0.5"/>
-          </svg>
-        </span>
-        <div class="fc-num">05</div>
-        <h3 data-i18n="f5Title">桌面歌词 + 迷你模式</h3>
+      <div class="feature-card reveal">
+        <h3><span class="fc-icon"> <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <rect x="8" y="6" width="32" height="36" rx="3"/><rect x="12" y="14" width="24" height="16" rx="1"/> <line x1="18" y1="34" x2="30" y2="34" opacity="0.5"/> </svg> </span><span data-i18n="f5Title">桌面歌词 + 迷你模式</span></h3>
         <p data-i18n="f5Desc">悬浮歌词窗口 + 迷你播放器，挂后台也能跟着唱，不占地方。</p>
       </div>
-      <div class="feature-card reveal reveal-d6">
-        <span class="fc-icon">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M28 8 A10 10 0 0 1 28 32"/><path d="M28 16 A4 4 0 0 1 28 24"/>
-            <line x1="28" y1="32" x2="28" y2="40"/><line x1="20" y1="40" x2="36" y2="40"/>
-            <circle cx="16" cy="12" r="3" opacity="0.4"/><circle cx="12" cy="34" r="2" opacity="0.3"/>
-          </svg>
-        </span>
-        <div class="fc-num">06</div>
-        <h3 data-i18n="f6Title">后台播放 + 通知栏控制</h3>
+      <div class="feature-card reveal">
+        <h3><span class="fc-icon"> <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M28 8 A10 10 0 0 1 28 32"/><path d="M28 16 A4 4 0 0 1 28 24"/> <line x1="28" y1="32" x2="28" y2="40"/><line x1="20" y1="40" x2="36" y2="40"/> <circle cx="16" cy="12" r="3" opacity="0.4"/><circle cx="12" cy="34" r="2" opacity="0.3"/> </svg> </span><span data-i18n="f6Title">后台播放 + 通知栏控制</span></h3>
         <p data-i18n="f6Desc">关了窗口照样放，系统通知栏直接切歌暂停，不打断你的工作流。</p>
       </div>
     </div>
-    <!-- 统计数据 -->
-    <div class="stats-row reveal reveal-d3">
+    <div class="stats-row reveal">
       <div class="stat-item">
         <div class="stat-num" data-count="6">0</div>
         <div class="stat-label" data-i18n="s1Label">音乐平台接入</div>
@@ -297,17 +226,19 @@
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <div class="divider"></div>
 
 <!-- 技术栈 -->
-<div class="section" id="tech">
+<section class="section section-soft" id="tech">
   <div class="wrap">
     <div class="section-label reveal">Tech Stack</div>
-    <h2 class="reveal reveal-d1" data-i18n="techTitle">技术栈</h2>
-    <p class="section-desc reveal reveal-d1" data-i18n="techDesc">基于这些技术构建，欢迎贡献代码。</p>
-    <div class="tech-tags reveal reveal-d2">
+    <div class="section-head reveal">
+      <h2 data-i18n="techTitle">技术栈</h2>
+      <p data-i18n="techDesc">基于这些技术构建，欢迎贡献代码。</p>
+    </div>
+    <div class="tech-tags reveal">
       <span class="tech-tag">Electron</span>
       <span class="tech-tag">Node.js</span>
       <span class="tech-tag">Express 5</span>
@@ -321,18 +252,20 @@
       <span class="tech-tag">NSIS</span>
     </div>
   </div>
-</div>
+</section>
 
 <div class="divider"></div>
 
 <!-- 更新日志 -->
-<div class="section" id="changelog">
+<section class="section" id="changelog">
   <div class="wrap">
     <div class="section-label reveal">Changelog</div>
-    <h2 class="reveal reveal-d1" data-i18n="clTitle">更新日志</h2>
-    <p class="section-desc reveal reveal-d1" data-i18n="clDesc">每次迭代，都让体验更好一点。</p>
+    <div class="section-head reveal">
+      <h2 data-i18n="clTitle">更新日志</h2>
+      <p data-i18n="clDesc">每次迭代，都让体验更好一点。</p>
+    </div>
     <div class="changelog-timeline">
-      <div class="changelog-item reveal reveal-d1">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.8.0 <span class="cl-date">2026-09</span></div>
         <div class="cl-title" data-i18n="clv38">任务栏播放 · 全新集成</div>
         <ul class="cl-changes">
@@ -340,7 +273,7 @@
           <li><span class="cl-tag feat">新增</span> 在线歌词改走 QB 音乐本地 API，不再依赖外部歌词服务</li>
         </ul>
       </div>
-      <div class="changelog-item reveal reveal-d1">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.7.0 <span class="cl-date">2026-09</span></div>
         <div class="cl-title" data-i18n="clv37">文档与版本发布</div>
         <ul class="cl-changes">
@@ -349,7 +282,7 @@
           <li><span class="cl-tag fix">修复</span> 安全加固：.gitignore 忽略本地敏感数据目录 data/</li>
         </ul>
       </div>
-      <div class="changelog-item reveal reveal-d1">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.6.6 <span class="cl-date">2026-09</span></div>
         <div class="cl-title" data-i18n="clv366">内容与云 · 全面升级</div>
         <ul class="cl-changes">
@@ -362,7 +295,7 @@
           <li><span class="cl-tag fix">修复</span> 识别歌曲后按「歌名+歌手」搜索无结果的问题</li>
         </ul>
       </div>
-      <div class="changelog-item reveal reveal-d2">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.6.5 <span class="cl-date">2026-09</span></div>
         <div class="cl-title" data-i18n="clv365">功能修复 & 体验优化</div>
         <ul class="cl-changes">
@@ -374,7 +307,7 @@
           <li><span class="cl-tag refactor">重构</span> Windows 客户端安装包构建流程</li>
         </ul>
       </div>
-      <div class="changelog-item reveal reveal-d2">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.6.0 <span class="cl-date">2026-07</span></div>
         <div class="cl-title" data-i18n="clv360">音效引擎 & 沉浸模式</div>
         <ul class="cl-changes">
@@ -384,7 +317,7 @@
           <li><span class="cl-tag fix">修复</span> 音频 seek 导致时间显示归零问题</li>
         </ul>
       </div>
-      <div class="changelog-item reveal reveal-d3">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.5.0 <span class="cl-date">2026-06</span></div>
         <div class="cl-title" data-i18n="clv350">多平台支持 & 明暗主题</div>
         <ul class="cl-changes">
@@ -394,7 +327,7 @@
           <li><span class="cl-tag fix">修复</span> 系统代理环境变量冲突导致构建失败</li>
         </ul>
       </div>
-      <div class="changelog-item reveal reveal-d4">
+      <div class="changelog-item reveal">
         <div class="cl-ver">v3.0.0 <span class="cl-date">2026-05</span></div>
         <div class="cl-title" data-i18n="clv300">首个正式发布</div>
         <ul class="cl-changes">
@@ -406,17 +339,19 @@
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <div class="divider"></div>
 
 <!-- FAQ 常见问题 -->
-<div class="section" id="faq">
+<section class="section section-soft" id="faq">
   <div class="wrap">
     <div class="section-label reveal">FAQ</div>
-    <h2 class="reveal reveal-d1" data-i18n="faqTitle">常见问题</h2>
-    <p class="section-desc reveal reveal-d1" data-i18n="faqDesc">你可能想知道的。</p>
-    <div class="faq-list reveal reveal-d2">
+    <div class="section-head reveal">
+      <h2 data-i18n="faqTitle">常见问题</h2>
+      <p data-i18n="faqDesc">你可能想知道的。</p>
+    </div>
+    <div class="faq-list reveal">
       <div class="faq-item">
         <button class="faq-question">
           <span data-i18n="q1">QB音乐收费吗？</span>
@@ -464,17 +399,19 @@
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <div class="divider"></div>
 
 <!-- 安装指南 -->
-<div class="section" id="install">
+<section class="section" id="install">
   <div class="wrap">
     <div class="section-label reveal">Get Started</div>
-    <h2 class="reveal reveal-d1" data-i18n="instTitle">开发者上手</h2>
-    <p class="section-desc reveal reveal-d1" data-i18n="instDesc">克隆仓库，装依赖，跑起来。</p>
-    <div class="code-block reveal reveal-d2">
+    <div class="section-head reveal">
+      <h2 data-i18n="instTitle">开发者上手</h2>
+      <p data-i18n="instDesc">克隆仓库，装依赖，跑起来。</p>
+    </div>
+    <div class="code-block reveal">
       <button class="copy-btn" data-i18n="copy">复制</button>
       <div class="cb-header"><span></span><span></span><span></span><div class="cbt">Terminal</div></div>
       <div class="cb-body">
@@ -494,32 +431,33 @@
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- 下载 -->
-<div class="section" id="download">
+<section class="section section-soft" id="download">
   <div class="wrap">
-    <div class="download-center">
-      <div class="section-label reveal">Download</div>
-      <h2 class="reveal reveal-d1" style="margin-bottom:40px" data-i18n="dlTitle">拿走去用</h2>
-      <div class="download-box reveal reveal-d2">
-        <div class="ver">v3.8.0</div>
-        <h3>QB音乐 Windows 客户端</h3>
-        <div class="meta">
-          <span>Windows 10 / 11</span>
-          <span>390M</span>
-        </div>
-        <a class="dl-btn" href="https://share.feijipan.com/s/c274tgA9" data-share="https://share.feijipan.com/s/c274tgA9" target="_blank" rel="noopener">
-          <svg class="icon-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span class="dl-label" data-i18n="dlBtn">下载安装包</span>
-        </a>
-        <div class="hint" data-i18n="dlHint" data-i18n-html>或查看 <a href="https://github.com/LAIXINQUAN/music-search-downloader/releases" target="_blank" rel="noopener">所有版本</a></div>
+    <div class="section-label reveal">Download</div>
+    <div class="section-head reveal">
+      <h2 data-i18n="dlTitle">拿走去用</h2>
+      <p data-i18n="dlDesc">免费、开源，开箱即用。</p>
+    </div>
+    <div class="download-box reveal">
+      <div class="dl-ver">v3.8.0</div>
+      <h3>QB音乐 Windows 客户端</h3>
+      <div class="dl-meta">
+        <span>Windows 10 / 11</span>
+        <span>390M</span>
       </div>
+      <a class="dl-btn" href="https://share.feijipan.com/s/c274tgA9" data-share="https://share.feijipan.com/s/c274tgA9" target="_blank" rel="noopener">
+        <svg class="icon-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="dl-label" data-i18n="dlBtn">下载安装包</span>
+      </a>
+      <div class="hint" data-i18n="dlHint" data-i18n-html>或查看 <a href="https://github.com/LAIXINQUAN/music-search-downloader/releases" target="_blank" rel="noopener">所有版本</a></div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- 下载弹层（点击下载按钮显示：两个下载源 + 公益寻人） -->
+<!-- 下载弹层 -->
 <div class="dl-fallback" id="dlFallback" aria-hidden="true">
   <div class="dl-fallback-card">
     <div class="dl-fallback-icon">
@@ -553,7 +491,7 @@
 </div>
 
 <!-- 页脚 -->
-<div class="footer">
+<footer class="footer">
   <div class="wrap">
     <div class="footer-links">
       <a href="https://github.com/LAIXINQUAN" target="_blank" rel="noopener">LAIXINQUAN</a>
@@ -565,24 +503,17 @@
     </div>
     <div class="footer-copy" data-i18n="ftCopy" data-i18n-html>QB音乐 专有许可（仅限非商业使用）&copy; LAIXINGQUAN &middot; <a href="LICENSE" target="_blank" rel="noopener">许可证</a></div>
   </div>
-</div>
+</footer>
 
 <!-- 回到顶部 -->
 <button class="back-top" aria-label="回到顶部">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<!-- 自定义光标 -->
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-
-<!-- 键盘快捷键提示 -->
-<div class="kbd-hint" data-i18n="kbd">按 <kbd>K</kbd> 开启音乐彩蛋</div>
-
 <!-- 腾讯宝贝回家寻人数据接口（供下载弹层公益卡片渲染） -->
 <script src="https://qzone.qq.com/gy/404/data.js" defer></script>
 
-<!-- StatCounter 访问统计（隐形统计，页面不显示计数器，供二级页 stats.html 展示图表） -->
+<!-- StatCounter 访问统计 -->
 <script type="text/javascript">
 var sc_project=13356075;
 var sc_invisible=1;
