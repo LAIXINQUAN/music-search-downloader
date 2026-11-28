@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f5f5f5">
 <!-- Bing 站长验证（镜像站提交收录用） -->
 <meta name="msvalidate.01" content="EF0ED90C6B178AA56BBB5E2D2E3F2A98" />
-<!-- canonical：由脚本按当前域名自动切换（GitHub 源站 → 源站地址；Cloudflare 镜像 → 镜像地址） -->
+<!-- canonical：由脚本按当前域名自动切换（GitHub 源站 → 源站地址；Netlify 等镜像 → 镜像地址） -->
 <link rel="canonical" href="https://laixinquan.github.io/music-search-downloader/" id="canonicalLink">
 <!-- Open Graph（社交分享卡片） -->
 <meta property="og:type" content="website">
@@ -55,11 +55,11 @@
 </head>
 <body>
 
-<!-- 镜像站提示横幅（仅 Cloudflare Pages 镜像域名显示） -->
+<!-- 镜像站提示横幅（仅 Netlify 等备用镜像域名显示，GitHub 源站不显示） -->
 <div class="mirror-banner" id="mirrorBanner" hidden>
   <div class="mirror-banner-inner">
     <span class="mirror-badge" data-i18n="mirrorBadge">镜像</span>
-    <span class="mirror-text" data-i18n="mirrorText">您正在访问 Cloudflare 镜像站，内容与 GitHub 源站同步。</span>
+    <span class="mirror-text" data-i18n="mirrorText">您正在访问镜像站，内容与 GitHub 源站同步。</span>
     <a class="mirror-link" href="https://laixinquan.github.io/music-search-downloader/" data-i18n="mirrorLink">前往 GitHub 源站</a>
     <button class="mirror-close" id="mirrorClose" type="button" aria-label="关闭提示" data-i18n="mirrorClose">×</button>
   </div>

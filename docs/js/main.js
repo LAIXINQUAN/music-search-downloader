@@ -61,7 +61,7 @@ const I18N = {
     ftReleases: 'Releases', ftDocs: '使用与开发文档', ft404: '公益 404',
     ftCopy: 'QB音乐 专有许可（仅限非商业使用）&copy; LAIXINGQUAN &middot; <a href="LICENSE" target="_blank" rel="noopener">许可证</a>',
     ftStats: '访问统计',
-    mirrorBadge: '镜像', mirrorText: '您正在访问 Cloudflare 镜像站，内容与 GitHub 源站同步。', mirrorLink: '前往 GitHub 源站', mirrorClose: '关闭提示',
+    mirrorBadge: '镜像', mirrorText: '您正在访问镜像站，内容与 GitHub 源站同步。', mirrorLink: '前往 GitHub 源站', mirrorClose: '关闭提示',
     copied: '已复制', copyFailed: '失败',
     dlPhoto: '的照片', dlDetail: '详情', dlMissing: '寻人信息暂时无法加载', dlLostAt: '失踪于'
   },
@@ -111,7 +111,7 @@ const I18N = {
     ftReleases: 'Releases', ftDocs: 'Docs', ft404: 'Charity 404',
     ftCopy: 'QB音乐 Proprietary License (non-commercial use only) &copy; LAIXINGQUAN &middot; <a href="LICENSE" target="_blank" rel="noopener">License</a>',
     ftStats: 'Site Stats',
-    mirrorBadge: 'Mirror', mirrorText: 'You are viewing a Cloudflare mirror — content is synced with the GitHub origin.', mirrorLink: 'Visit GitHub origin', mirrorClose: 'Dismiss',
+    mirrorBadge: 'Mirror', mirrorText: 'You are viewing a mirror — content is synced with the GitHub origin.', mirrorLink: 'Visit GitHub origin', mirrorClose: 'Dismiss',
     copied: 'Copied', copyFailed: 'Failed',
     dlPhoto: "'s photo", dlDetail: 'Details', dlMissing: 'Unable to load missing-child info', dlLostAt: 'missing since'
   }
@@ -204,7 +204,7 @@ function initThemeToggle() {
 }
 
 /**
- * 镜像站提示横幅：检测当前域名是否为 Cloudflare Pages 镜像（music-search-downloader.pages.dev 及其子域），
+ * 镜像站提示横幅：检测当前域名是否为备用镜像（Netlify / Cloudflare Pages），
  * 是则显示「镜像站」提示并提供 GitHub 源站跳转链接；
  * 同时将 canonical / og:url 切换为镜像站自身地址（源站保持 GitHub 地址），便于搜索引擎收录两端；
  * 用户点击关闭后记住状态（localStorage 'qb_mirror_banner_closed'），下次不再显示。
@@ -213,12 +213,18 @@ function initMirrorBanner() {
   const banner = document.getElementById('mirrorBanner');
   if (!banner) return;
 
-  // 仅 Cloudflare Pages 镜像域名显示（含部署哈希子域，如 e2396949.music-search-downloader.pages.dev）
-  const isMirror = /(^|\.)music-search-downloader\.pages\.dev$/i.test(location.hostname);
-  if (!isMirror) return;
+  // 主站是 GitHub Pages，其余托管域名都算镜像
+  const host = location.hostname;
+  const isOrigin = /(^|\.)laixinquan\.github\.io$/i.test(host);
+  const isMirror =
+    /(^|\.)netlify\.app$/i.test(host) ||
+    /(^|\.)music-search-downloader\.pages\.dev$/i.test(host) ||
+    /(^|\.)edgeone\.app$/i.test(host) ||
+    isMirrorFallback(host);
+  if (isOrigin || !isMirror) return;
 
   // 镜像域名下，将 canonical 与 og:url 指向镜像站自身地址（SEO 按域名差异化）
-  const MIRROR_URL = 'https://music-search-downloader.pages.dev/';
+  const MIRROR_URL = location.origin + '/';
   const canonical = document.getElementById('canonicalLink');
   if (canonical) canonical.href = MIRROR_URL;
   const ogUrl = document.getElementById('ogUrl');
@@ -236,6 +242,14 @@ function initMirrorBanner() {
       localStorage.setItem('qb_mirror_banner_closed', '1');
     });
   }
+}
+
+// 兜底：本地预览与其他自定义域名，只要不是主站也不算源站；但 file:// 与 localhost 不提示
+function isMirrorFallback(host) {
+  if (!host) return false;
+  if (host === 'localhost' || host === '127.0.0.1' || host === '::1') return false;
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) return false;
+  return true;
 }
 
 // ===== DOM Ready =====
